@@ -264,4 +264,3 @@ runner; it was not tested in that verification pass.
 ## Credits
 
 - Algorithm reference: [Red Blob Games - Hexagonal Grids](https://www.redblobgames.com/grids/hexagons/)
-- Author: Luke Steuber ([@lukesteuber](https://bsky.app/profile/lukesteuber.com))
