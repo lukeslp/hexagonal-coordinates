@@ -134,20 +134,14 @@ interface PixelCoord {
 This library uses **axial coordinates** with **pointy-top** orientation:
 
 ```
-       ___
-      /   \
-  ___/ 0,-1\___
- /   \     /   \
-/-1,0 \___/ 1,-1\
-\     /   \     /
- \___/ 0,0 \___/
- /   \     /   \
-/-1,1 \___/ 1,0 \
-\     /   \     /
- \___/ 0,1 \___/
-     \     /
-      \___/
+        0,-1    1,-1          NW  NE      (row r = -1)
+    -1,0    0,0     1,0       W   .   E   (row r =  0)
+        -1,1    0,1           SW  SE      (row r = +1)
 ```
+
+Each cell is labeled `q,r`. Each row is one value of `r`. Moving down a row
+shifts it half a cell to the right, because `x` grows with `q + r / 2` and `y`
+grows with `r`, downward. East and west are on the same row as the center.
 
 **Direction indices:**
 
@@ -169,7 +163,7 @@ function HexGrid({ radius = 3 }) {
   const hexes = hexesInRadius({ q: 0, r: 0 }, radius);
 
   return (
-    <svg viewBox="-400 -400 800 800">
+    <svg viewBox="-500 -500 1000 1000">
       {hexes.map(({ q, r }) => {
         const { x, y } = hexToPixel(q, r);
         return (
